@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rentalservice
+  namespace: scm-4243
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rentalservice
+  template:
+    metadata:
+      labels:
+        app: rentalservice
+    spec:
+      containers:
+        - name: rentalservice
+          image: scm-4243-rental-service:1.0
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: Grpc__Address
+              value: "http://rentalcreditsservice:5290"
+            - name: Jwt__Issuer
+              value: "SCM-4243"
+            - name: Jwt__Audience
+              value: "SCM-4243-Clients"
+            - name: Jwt__Key
+              valueFrom:
+                secretKeyRef:
+                  name: rental-jwt
+                  key: Jwt__Key
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 500m
+              memory: 768Mi
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20

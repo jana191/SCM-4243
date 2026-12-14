@@ -1,0 +1,4 @@
+RentalService/.local-tokens/
+**/.local-tokens/
+*.jwt
+.env

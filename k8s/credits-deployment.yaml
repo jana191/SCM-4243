@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rentalcreditsservice
+  namespace: scm-4243
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rentalcreditsservice
+  template:
+    metadata:
+      labels:
+        app: rentalcreditsservice
+    spec:
+      containers:
+        - name: rentalcreditsservice
+          image: scm-4243-rental-credits-service:1.0
+          imagePullPolicy: Never
+          ports:
+            - name: grpc
+              containerPort: 5290
+              protocol: TCP
+          env:
+            - name: GRPC_PORT
+              value: "5290"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            tcpSocket:
+              port: grpc
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: grpc
+            initialDelaySeconds: 30
+            periodSeconds: 20

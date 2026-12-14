@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="RentalCreditsClient/RentalCreditsClient.csproj" />
+  <Project Path="RentalCreditsService/RentalCreditsService.csproj" />
+  <Project Path="RentalService.Tests/RentalService.Tests.csproj" />
+  <Project Path="RentalService/RentalService.csproj" />
+  <Project Path="RentalWebSocketClient/RentalWebSocketClient.csproj" />
+</Solution>

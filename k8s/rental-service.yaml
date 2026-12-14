@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rentalservice
+  namespace: scm-4243
+spec:
+  type: ClusterIP
+  selector:
+    app: rentalservice
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
