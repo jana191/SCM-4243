@@ -1,0 +1,40 @@
+=== BEFORE: SOAP capacity
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm-4243:rental:soap"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4243-R1</ResourceId><AvailableCredits>4263</AvailableCredits></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP 200
+=== Scale credits service to 0
+deployment.apps/rentalcreditsservice scaled
+pod/rentalcreditsservice-85cc975f77-h8mfk condition met
+NAME                            READY   STATUS    RESTARTS   AGE
+rentalservice-7f7f9d7c6-d4r6x   1/1     Running   0          16m
+=== POST while gRPC is down
+{"message":"Rental Credits Service is unavailable."}
+HTTP 503
+=== SOAP while gRPC is down
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Rental Credits Service is unavailable.</faultstring></s:Fault></s:Body></s:Envelope>
+HTTP 500
+=== Restore credits service
+deployment.apps/rentalcreditsservice scaled
+Waiting for deployment "rentalcreditsservice" rollout to finish: 0 of 1 updated replicas are available...
+deployment "rentalcreditsservice" successfully rolled out
+=== AFTER: SOAP capacity
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Rental Credits Service is unavailable.</faultstring></s:Fault></s:Body></s:Envelope>
+HTTP 500
+=== rentalservice logs
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /AvailabilitySoap.svc
+info: CoreWCF.Channels.MetadataMiddleware[0]
+      Configuring metadata to /AvailabilitySoap.svc
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://[::]:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+=== AFTER (attempt 1): SOAP capacity
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm-4243:rental:soap"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4243-R1</ResourceId><AvailableCredits>4263</AvailableCredits></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP 200

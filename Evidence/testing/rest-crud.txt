@@ -1,0 +1,21 @@
+=== GET (User)
+{"id":"4f19e847806a4cb7b308e92c6f958c77","resourceId":"4243-R1","quantity":1,"rentalDays":1,"creditsReserved":1,"createdAtUtc":"2026-12-15T20:21:46.0653621Z"}
+HTTP 200
+=== PUT (Admin) quantity 2, days 2
+{"id":"4f19e847806a4cb7b308e92c6f958c77","resourceId":"4243-R1","quantity":2,"rentalDays":2,"creditsReserved":4,"createdAtUtc":"2026-12-15T20:21:46.0653621Z"}
+HTTP 200
+=== GET after PUT
+{"id":"4f19e847806a4cb7b308e92c6f958c77","resourceId":"4243-R1","quantity":2,"rentalDays":2,"creditsReserved":4,"createdAtUtc":"2026-12-15T20:21:46.0653621Z"}
+HTTP 200
+=== SOAP after PUT
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm-4243:rental:soap"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4243-R1</ResourceId><AvailableCredits>4259</AvailableCredits></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP 200
+=== DELETE (Admin)
+
+HTTP 204
+=== GET after DELETE
+{"message":"Rental transaction not found."}
+HTTP 404
+=== SOAP after DELETE
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm-4243:rental:soap"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4243-R1</ResourceId><AvailableCredits>4263</AvailableCredits></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP 200

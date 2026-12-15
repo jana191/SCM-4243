@@ -1,0 +1,18 @@
+=== SOAP before rejected requests
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm-4243:rental:soap"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4243-R1</ResourceId><AvailableCredits>4263</AvailableCredits></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP 200
+=== rentalDays 0
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"RentalDays":["The field RentalDays must be between 1 and 4."]},"traceId":"00-b2379d174fc3a5324ad1491d41bea785-cf83df550ad5f969-00"}
+HTTP 400
+=== rentalDays 5
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"RentalDays":["The field RentalDays must be between 1 and 4."]},"traceId":"00-b4a01d764a069c87ef6d1d2e221b25a5-a6498e7bf8919af6-00"}
+HTTP 400
+=== quantity 0
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Quantity":["The field Quantity must be between 1 and 2147483647."]},"traceId":"00-5a415e6619fcaa2c25acfa2b56d7d75e-7ab7318080f494af-00"}
+HTTP 400
+=== insufficient capacity
+{"message":"Insufficient credits."}
+HTTP 409
+=== SOAP after rejected requests
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm-4243:rental:soap"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4243-R1</ResourceId><AvailableCredits>4263</AvailableCredits></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP 200

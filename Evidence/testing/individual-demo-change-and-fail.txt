@@ -1,0 +1,55 @@
+=== 1) BEFORE change: Range(1, 4)
+  Determining projects to restore...
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
+  All projects are up-to-date for restore.
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
+  RentalService -> /home/j0na_ayman55/SCM-4243/RentalService/bin/Debug/net10.0/RentalService.dll
+  RentalService.Tests -> /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Debug/net10.0/RentalService.Tests.dll
+Test run for /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Debug/net10.0/RentalService.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 1 s - RentalService.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+
+=== 2) Change max rental days from 4 to 5
+diff --git a/RentalService/Models/RentalRequest.cs b/RentalService/Models/RentalRequest.cs
+index 78ca0bf..024629c 100644
+--- a/RentalService/Models/RentalRequest.cs
++++ b/RentalService/Models/RentalRequest.cs
+@@ -11,6 +11,6 @@ public class RentalRequest
+     [Range(1, int.MaxValue)]
+     public int Quantity { get; set; }
+ 
+-    [Range(1, 4)]
++    [Range(1, 5)]
+     public int RentalDays { get; set; }
+ }
+
+=== 3) AFTER change: tests (expect a failure for rentalDays = 5)
+  Determining projects to restore...
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
+  All projects are up-to-date for restore.
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
+  RentalService -> /home/j0na_ayman55/SCM-4243/RentalService/bin/Debug/net10.0/RentalService.dll
+  RentalService.Tests -> /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Debug/net10.0/RentalService.Tests.dll
+Test run for /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Debug/net10.0/RentalService.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.04]     RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: "4243-R1", quantity: 1, rentalDays: 5, expected: False) [FAIL]
+  Failed RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: "4243-R1", quantity: 1, rentalDays: 5, expected: False) [39 ms]
+  Error Message:
+   Assert.Equal() Failure: Values differ
+Expected: False
+Actual:   True
+  Stack Trace:
+     at RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(String resourceId, Int32 quantity, Int32 rentalDays, Boolean expected) in /home/j0na_ayman55/SCM-4243/RentalService.Tests/UnitTest1.cs:line 43
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     6, Skipped:     0, Total:     7, Duration: 1 s - RentalService.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

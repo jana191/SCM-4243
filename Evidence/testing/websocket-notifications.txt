@@ -1,0 +1,16 @@
+WebSocket connected successfully.
+Subscription requested for: 4243-R1
+Waiting for messages... Press Ctrl+C to disconnect.
+
+Received:
+{"type":"subscribed","resourceId":"4243-R1","availableCredits":4263}
+-------------------------
+Received:
+{"transactionId":"749b731d5a144b529d261c94719bfbdd","resourceId":"4243-R1","eventType":"created","remainingCapacity":4262}
+-------------------------
+Received:
+{"transactionId":"749b731d5a144b529d261c94719bfbdd","resourceId":"4243-R1","eventType":"updated","remainingCapacity":4259}
+-------------------------
+Received:
+{"transactionId":"749b731d5a144b529d261c94719bfbdd","resourceId":"4243-R1","eventType":"cancelled","remainingCapacity":4263}
+-------------------------

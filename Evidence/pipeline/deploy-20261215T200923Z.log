@@ -1,0 +1,191 @@
+====================================
+ SCM-4243 CI/CD PIPELINE
+====================================
+[1/7] Checking Git commit...
+Commit: 67c4cd89cd87ed4501b0f1a09432c7004a47d298
+[2/7] Checking required tools...
+All required tools are available.
+[3/7] Running automated tests...
+  Determining projects to restore...
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6 [/home/j0na_ayman55/SCM-4243/SCM-4243.slnx]
+  All projects are up-to-date for restore.
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
+  RentalService -> /home/j0na_ayman55/SCM-4243/RentalService/bin/Release/net10.0/RentalService.dll
+  RentalService.Tests -> /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll
+Test run for /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 121 ms - RentalService.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+Tests passed.
+[4/7] Building Docker images...
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 712B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 DONE 0.1s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 152B done
+#4 DONE 0.0s
+
+#5 [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/8] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 2.85kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 6/8] COPY . .
+#8 CACHED
+
+#9 [build 3/8] COPY [RentalCreditsService/RentalCreditsService.csproj, RentalCreditsService/]
+#9 CACHED
+
+#10 [build 7/8] WORKDIR /src/RentalCreditsService
+#10 CACHED
+
+#11 [build 8/8] RUN dotnet publish "RentalCreditsService.csproj"     -c Release     -o /app/publish     /p:UseAppHost=false
+#11 CACHED
+
+#12 [build 4/8] COPY [RentalCreditsService/Protos/greet.proto, RentalCreditsService/Protos/]
+#12 CACHED
+
+#13 [build 5/8] RUN dotnet restore "RentalCreditsService/RentalCreditsService.csproj"
+#13 CACHED
+
+#14 [final 2/3] WORKDIR /app
+#14 CACHED
+
+#15 [build 2/8] WORKDIR /src
+#15 CACHED
+
+#16 [final 3/3] COPY --from=build /app/publish .
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:149bd8ab362278f7c46b595e72e747689b0f1b6abd9c1018d6c96facd2b35c48 done
+#17 exporting config sha256:176e3d3bb360c640aec7dde0f368eeeba0ad5a37aaa2ae53fd39142b32c5933a done
+#17 exporting attestation manifest sha256:8f5755d8d58fb3f31f7928f028a3b835ba2a52e3edc14cbfeb6d1e5202b451bd 0.0s done
+#17 exporting manifest list sha256:35b4396590a8ce38109a761bea81e9c8dfeff562288f0fb27e8a0a51b531a80a 0.0s done
+#17 naming to docker.io/library/scm-4243-rental-credits-service:1.0 done
+#17 unpacking to docker.io/library/scm-4243-rental-credits-service:1.0 done
+#17 DONE 0.1s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 671B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 0.1s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 152B done
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#5 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 0.1s done
+#5 DONE 0.1s
+
+#6 [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.1s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 2.85kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 2/8] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/8] COPY [RentalService/RentalService.csproj, RentalService/]
+#9 CACHED
+
+#10 [build 8/8] RUN dotnet publish "RentalService.csproj"     -c Release     -o /app/publish     /p:UseAppHost=false
+#10 CACHED
+
+#11 [final 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [build 4/8] COPY [RentalCreditsService/Protos/greet.proto, RentalCreditsService/Protos/]
+#12 CACHED
+
+#13 [build 7/8] WORKDIR /src/RentalService
+#13 CACHED
+
+#14 [build 5/8] RUN dotnet restore "RentalService/RentalService.csproj"
+#14 CACHED
+
+#15 [build 6/8] COPY . .
+#15 CACHED
+
+#16 [final 3/3] COPY --from=build /app/publish .
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:853366cb2026c93323d413ed4d80e9b748e7155cf28a8905788e5726f837dc45 done
+#17 exporting config sha256:b4a375eeb658c88ab45d0351a6add50c2ae3ddd3abc9aad7aac0c854634a0c8e done
+#17 exporting attestation manifest sha256:c7c7a725247445bd90a84b6652c792b4602c88587906bcc0872cc2e2ebed0a8d 0.0s done
+#17 exporting manifest list sha256:2d8b72436edc46a61a50307fcb5260c660afa4683b8d3dfb3aacff4998f67b6e 0.0s done
+#17 naming to docker.io/library/scm-4243-rental-service:1.0 done
+#17 unpacking to docker.io/library/scm-4243-rental-service:1.0 0.0s done
+#17 DONE 0.1s
+Docker images built successfully.
+[5/7] Preparing Kubernetes...
+Switched to context "minikube".
+Images loaded into Minikube.
+[6/7] Applying Kubernetes configuration...
+namespace/scm-4243 created
+secret/rental-jwt created
+deployment.apps/rentalcreditsservice created
+service/rentalcreditsservice created
+deployment.apps/rentalservice created
+service/rentalservice created
+[7/7] Restarting and verifying deployments...
+deployment.apps/rentalcreditsservice restarted
+deployment.apps/rentalservice restarted
+Waiting for deployment "rentalcreditsservice" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "rentalcreditsservice" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "rentalcreditsservice" rollout to finish: 1 old replicas are pending termination...
+deployment "rentalcreditsservice" successfully rolled out
+Waiting for deployment "rentalservice" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "rentalservice" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "rentalservice" rollout to finish: 1 old replicas are pending termination...
+deployment "rentalservice" successfully rolled out
+NAME                                        READY   STATUS        RESTARTS   AGE
+pod/rentalcreditsservice-85cc975f77-h8mfk   1/1     Running       0          24s
+pod/rentalservice-79c55bb794-rqjb4          1/1     Terminating   0          26s
+pod/rentalservice-7f7f9d7c6-d4r6x           1/1     Running       0          24s
+
+NAME                                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/rentalcreditsservice   1/1     1            1           27s
+deployment.apps/rentalservice          1/1     1            1           26s
+
+NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/rentalcreditsservice   ClusterIP   10.97.149.244   <none>        5290/TCP   26s
+service/rentalservice          ClusterIP   10.96.73.0      <none>        8080/TCP   25s
+====================================
+ PIPELINE COMPLETED SUCCESSFULLY
+ Commit: 67c4cd89cd87ed4501b0f1a09432c7004a47d298
+ Log: /home/j0na_ayman55/SCM-4243/Evidence/pipeline/deploy-20261215T200923Z.log
+====================================

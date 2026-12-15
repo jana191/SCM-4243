@@ -1,0 +1,3 @@
+=== SOAP before
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="urn:scm-4243:rental:soap"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><ResourceId>4243-R1</ResourceId><AvailableCredits>4263</AvailableCredits></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP 200
