@@ -492,7 +492,7 @@ Submission note: The assignment brief requests a private repository. This reposi
 
 ## 18. Cloud Shell Notes
 
-- The deployment script starts Minikube with the Calico CNI (`--cni=calico`) when no cluster is running, checks for the Calico node DaemonSet, and waits for that DaemonSet rollout. A running Calico DaemonSet is a prerequisite check, not by itself proof that all Pod, DNS, and ClusterIP paths work. Use the API and SOAP integration evidence in section 15 for the demonstrated service calls.
+- The deployment script starts Minikube with the Calico CNI (`--cni=calico`) when no cluster is running, finds the Calico node DaemonSet in its installed namespace, and waits for that DaemonSet rollout. A running Calico DaemonSet is a prerequisite check, not by itself proof that all Pod, DNS, and ClusterIP paths work. Use the API and SOAP integration evidence in section 15 for the demonstrated service calls.
 - PowerShell is not available in Cloud Shell. For the Cloud Shell test runs, the demonstration JWT tokens were generated with an equivalent Python script (`scripts/generate_jwt_tokens.py`: same claims, HS256, same signing key).
 - Tokens and signing keys are never committed.
 - Both services keep their state in memory. Restarting the RentalCreditsService process resets R1/R2/R3 to their initial capacities from `assignment-config.json`; restarting RentalService clears its rental transaction list. For the Kubernetes credits service, use `kubectl rollout restart deployment/rentalcreditsservice -n scm-4243`.
