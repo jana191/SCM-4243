@@ -102,6 +102,8 @@ if ! kubectl get daemonset calico-node -n kube-system >/dev/null 2>&1; then
     exit 1
 fi
 
+kubectl rollout status daemonset/calico-node -n kube-system --timeout=180s
+
 minikube image load "$CREDITS_IMAGE"
 minikube image load "$RENTAL_IMAGE"
 
