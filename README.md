@@ -98,6 +98,9 @@ SCM-4243/
 ├── k8s/
 │
 ├── scripts/
+│   ├── deploy.sh
+│   ├── generate_jwt_tokens.py
+│   └── Generate-JwtTokens.ps1
 │
 ├── Evidence/
 │
@@ -112,7 +115,7 @@ Install:
 - .NET 10 SDK
 - Git
 
-Restore and build:
+Create the JWT signing key first (see section 10), then restore and build:
 
 ```bash
 dotnet restore SCM-4243.slnx
@@ -171,9 +174,9 @@ SOAP endpoint:
 /AvailabilitySoap.svc
 ```
 
-The availability operation retrieves resource credit information through the gRPC service.
+The availability operation (`GetAvailability`) retrieves resource credit information through the gRPC service.
 
-The SOAP interface supports successful availability responses and SOAP Fault responses for invalid or unavailable requests.
+The SOAP interface supports successful availability responses and SOAP Fault responses for invalid or unavailable requests (for example, when the Rental Credits Service cannot be reached).
 
 ## 9. WebSocket API
 
@@ -211,11 +214,32 @@ Authorization roles:
 | Admin | POST, GET, PUT, DELETE |
 | User | POST, GET |
 
-PUT and DELETE requests from authenticated non-admin users are rejected with HTTP 403.
+PUT and DELETE requests from authenticated non-admin users are rejected with HTTP 403. Requests without a valid token are rejected with HTTP 401.
 
 JWT signing keys are stored outside the source repository using .NET User Secrets or runtime environment variables.
 
-Generate local demonstration tokens:
+Create a signing key once and keep it outside the repository (the guard avoids overwriting an existing key):
+
+```bash
+[ -f "$HOME/.scm-4243-jwt-key" ] || openssl rand -base64 64 | tr -d '\n' > "$HOME/.scm-4243-jwt-key"
+chmod 600 "$HOME/.scm-4243-jwt-key"
+```
+
+For local development, store the same value in .NET User Secrets (output hidden so the key is not printed):
+
+```bash
+dotnet user-secrets set "Jwt:Key" "$(tr -d '\r\n' < $HOME/.scm-4243-jwt-key)" --project RentalService > /dev/null
+```
+
+Generate local demonstration tokens (Admin and User, valid for 60 minutes, saved to the git-ignored `RentalService/.local-tokens/`).
+
+Linux / Cloud Shell:
+
+```bash
+python3 scripts/generate_jwt_tokens.py
+```
+
+Windows (PowerShell):
 
 ```powershell
 .\scripts\Generate-JwtTokens.ps1
@@ -240,7 +264,7 @@ The current unit tests cover:
 - Transaction updates.
 - Transaction deletion.
 
-Additional API demonstrations and test evidence are stored in the `Evidence/` directory.
+The REST, SOAP, gRPC-failure, WebSocket, JWT and role scenarios were executed against the deployed Kubernetes cluster; their commands and results are stored in the `Evidence/` directory (see section 15).
 
 ## 12. Docker Deployment
 
@@ -314,6 +338,19 @@ Service A is exposed internally through a ClusterIP service on port 8080.
 
 The Kubernetes setup includes Deployments, Services, a Namespace, and a Kubernetes Secret.
 
+Minikube must be started with the Calico CNI (`scripts/deploy.sh` does this automatically when no cluster is running). If a cluster created with the default CNI already exists, recreate it:
+
+```bash
+minikube delete
+minikube start --driver=docker --cni=calico
+```
+
+Access Service A from the host (matches the local addresses used above):
+
+```bash
+kubectl -n scm-4243 port-forward svc/rentalservice 5162:8080
+```
+
 ## 14. CI/CD Pipeline
 
 The project includes an automated deployment script:
@@ -345,9 +382,26 @@ Evidence/pipeline/
 
 A manual pipeline trigger is used for the local deployment environment.
 
+A successful pipeline run confirms that its configured stages completed (tests, image builds, image loading, resource application, rollout checks). End-to-end REST → gRPC behaviour inside the cluster is demonstrated separately in the evidence listed in section 15.
+
 ## 15. Evidence and Testing Results
 
-The `Evidence/` directory contains available screenshots and execution logs for API, security, Docker, Kubernetes, and pipeline demonstrations.
+All evidence was captured on Minikube (Google Cloud Shell) after the final deployment.
+
+| Task 7 requirement | Evidence |
+|---|---|
+| REST CRUD | `Evidence/testing/rest-crud.txt` |
+| Business-rule boundaries (1-4 days, quantity) | `Evidence/testing/business-rules-and-capacity.txt`, xUnit tests |
+| Insufficient capacity (HTTP 409) | `Evidence/testing/business-rules-and-capacity.txt` |
+| Successful REST to gRPC reservation | `Evidence/testing/capacity-before.txt`, `rental-create-success.txt`, `capacity-after.txt` |
+| gRPC failure (HTTP 503 / SOAP Fault) and unchanged state | `Evidence/testing/grpc-failure.txt` |
+| SOAP response and SOAP Fault | `capacity-before.txt`, `grpc-failure.txt` |
+| WebSocket notifications (created / updated / cancelled) | `Evidence/testing/websocket-notifications.txt` |
+| WebSocket invalid token (HTTP 401) | `Evidence/testing/websocket-invalid-token.txt` |
+| JWT rejection (401) and role restriction (403) | `Evidence/Security/jwt-and-roles-kubernetes.txt` |
+| Individual demonstration (change, failing test, restore, passing test) | `Evidence/testing/individual-demo-change-and-fail.txt`, `individual-demo-restore-and-pass.txt` |
+| Kubernetes networking diagnosis and fix | `Evidence/networking/` |
+| CI/CD execution logs | `Evidence/pipeline/` |
 
 ## 16. Security Notes
 
@@ -366,8 +420,9 @@ https://github.com/jana191/SCM-4243
 
 Repository visibility: Private
 
-## Cloud Shell notes
+## 18. Cloud Shell Notes
 
 - The deployment script starts Minikube with the Calico CNI (`--cni=calico`). With the default CNI on Cloud Shell, Pod-to-Pod traffic worked but Service ClusterIP and DNS traffic timed out, so gRPC calls through the Kubernetes Service failed.
-- PowerShell is not available in Cloud Shell. For the Cloud Shell test runs, the demonstration JWT tokens were generated with an equivalent Python script (same claims, HS256, same signing key).
+- PowerShell is not available in Cloud Shell. For the Cloud Shell test runs, the demonstration JWT tokens were generated with an equivalent Python script (`scripts/generate_jwt_tokens.py`: same claims, HS256, same signing key).
 - Tokens and signing keys are never committed.
+- RentalService keeps rental transactions in an in-memory store, so they are lost when its Pod restarts.
