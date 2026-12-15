@@ -77,7 +77,7 @@ Key NuGet dependencies (versions pinned in the project files):
 | RentalService | CoreWCF.Primitives | 1.9.2 |
 | RentalService | Microsoft.AspNetCore.Authentication.JwtBearer | 10.0.16 |
 | RentalService | Microsoft.AspNetCore.OpenApi | 10.0.16 |
-| RentalService | Microsoft.AspNetCore.WebUtilities | 2.3.14 |
+| RentalService | Microsoft.AspNetCore.WebUtilities | 2.3.15 |
 | RentalService | Google.Protobuf | 3.37.0 |
 | RentalService | Grpc.Net.Client | 2.85.0 |
 | RentalService | Grpc.Tools | 2.86.0 |
@@ -89,6 +89,11 @@ Key NuGet dependencies (versions pinned in the project files):
 | RentalService.Tests | coverlet.collector | 6.0.4 |
 
 The assignment-specific values are also stored in `assignment-config.json`.
+
+External code and dependency sources:
+- No third-party application source files are declared as copied into this repository.
+- NuGet package sources are the official package publishers listed in the dependency table; generated gRPC types are produced from the repository's own `RentalCreditsService/Protos/greet.proto` contract by `Grpc.Tools`.
+- .NET, ASP.NET Core, CoreWCF, gRPC, Docker and Kubernetes are used as frameworks and tools rather than copied source files.
 
 ## 5. Project Structure
 
@@ -149,7 +154,7 @@ dotnet build SCM-4243.slnx
 Start Service B:
 
 ```bash
-dotnet run --project RentalCreditsService
+dotnet run --project RentalCreditsService --launch-profile http
 ```
 
 Start Service A in another terminal:
@@ -160,8 +165,10 @@ dotnet run --project RentalService --launch-profile http
 
 Local development addresses:
 
-- RentalService: `http://localhost:5162`
-- RentalCreditsService gRPC: `http://localhost:5290`
+- RentalService REST/SOAP/WebSocket: `http://localhost:5162`
+- RentalCreditsService gRPC (h2c / HTTP/2): `http://localhost:5290`
+
+The `http` launch profile for RentalCreditsService sets `GRPC_PORT=5290`, so Kestrel listens using HTTP/2 for the gRPC client.
 
 ## 7. REST API
 
@@ -488,4 +495,4 @@ Submission note: The assignment brief requests a private repository. This reposi
 - The deployment script starts Minikube with the Calico CNI (`--cni=calico`) when no cluster is running, checks for the Calico node DaemonSet, and waits for that DaemonSet rollout. A running Calico DaemonSet is a prerequisite check, not by itself proof that all Pod, DNS, and ClusterIP paths work. Use the API and SOAP integration evidence in section 15 for the demonstrated service calls.
 - PowerShell is not available in Cloud Shell. For the Cloud Shell test runs, the demonstration JWT tokens were generated with an equivalent Python script (`scripts/generate_jwt_tokens.py`: same claims, HS256, same signing key).
 - Tokens and signing keys are never committed.
-- RentalService keeps rental transactions in an in-memory store, so they are lost when its Pod restarts.
+- Both services keep their state in memory. Restarting the RentalCreditsService process resets R1/R2/R3 to their initial capacities from `assignment-config.json`; restarting RentalService clears its rental transaction list. For the Kubernetes credits service, use `kubectl rollout restart deployment/rentalcreditsservice -n scm-4243`.
