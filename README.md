@@ -69,7 +69,26 @@ Responsibilities:
 - Git and GitHub
 - Bash automation
 
-Package versions are recorded in the project `.csproj` files.
+Key NuGet dependencies (versions pinned in the project files):
+
+| Project | Package | Version |
+|---|---|---:|
+| RentalService | CoreWCF.Http | 1.9.2 |
+| RentalService | CoreWCF.Primitives | 1.9.2 |
+| RentalService | Microsoft.AspNetCore.Authentication.JwtBearer | 10.0.16 |
+| RentalService | Microsoft.AspNetCore.OpenApi | 10.0.16 |
+| RentalService | Microsoft.AspNetCore.WebUtilities | 2.3.14 |
+| RentalService | Google.Protobuf | 3.37.0 |
+| RentalService | Grpc.Net.Client | 2.85.0 |
+| RentalService | Grpc.Tools | 2.86.0 |
+| RentalService | Microsoft.Bcl.Cryptography | 10.0.16 |
+| RentalCreditsService | Grpc.AspNetCore | 2.64.0 |
+| RentalService.Tests | Microsoft.NET.Test.Sdk | 17.14.1 |
+| RentalService.Tests | xunit | 2.9.3 |
+| RentalService.Tests | xunit.runner.visualstudio | 3.1.4 |
+| RentalService.Tests | coverlet.collector | 6.0.4 |
+
+The assignment-specific values are also stored in `assignment-config.json`.
 
 ## 5. Project Structure
 
@@ -103,7 +122,12 @@ SCM-4243/
 │   └── Generate-JwtTokens.ps1
 │
 ├── Evidence/
-│
+├── docs/
+│   ├── openapi.yaml
+│   └── soap/
+│       ├── AvailabilitySoap.wsdl
+│       └── AvailabilitySoap-import.xml
+├── assignment-config.json
 ├── .dockerignore
 ├── .gitignore
 └── SCM-4243.slnx
@@ -156,6 +180,16 @@ Supported operations:
 | PUT | `/api/rentals/{id}` | Update a rental |
 | DELETE | `/api/rentals/{id}` | Cancel a rental |
 
+OpenAPI documentation:
+- Static specification with request and response examples: `docs/openapi.yaml`.
+- At runtime in the Development environment: `http://localhost:5162/openapi/v1.json`.
+
+To refresh the generated JSON after starting RentalService with its Development launch profile:
+
+```bash
+curl http://localhost:5162/openapi/v1.json -o docs/openapi.generated.json
+```
+
 Example POST request:
 
 ```json
@@ -175,6 +209,8 @@ SOAP endpoint:
 ```
 
 The availability operation (`GetAvailability`) retrieves resource credit information through the gRPC service.
+
+The runtime WSDL is available from `http://localhost:5162/AvailabilitySoap.svc?wsdl`. A captured WSDL export and its imported contract are stored in `docs/soap/AvailabilitySoap.wsdl` and `docs/soap/AvailabilitySoap-import.xml`.
 
 The SOAP interface supports successful availability responses and SOAP Fault responses for invalid or unavailable requests (for example, when the Rental Credits Service cannot be reached).
 
@@ -292,15 +328,34 @@ docker build \
   .
 ```
 
-Run both services on a shared Docker network.
+Run both services on a shared Docker network. These commands use the existing signing key created in section 10:
 
-Service A communicates with Service B using the Docker service/container hostname:
+```bash
+docker network create scm-4243-net
 
-```text
-http://rentalcreditsservice:5290
+docker run -d \
+  --name rentalcreditsservice \
+  --network scm-4243-net \
+  scm-4243-rental-credits-service:1.0
+
+JWT_KEY="$(cat "$HOME/.scm-4243-jwt-key")"
+
+docker run -d \
+  --name rentalservice \
+  --network scm-4243-net \
+  -p 5162:8080 \
+  -e Grpc__Address="http://rentalcreditsservice:5290" \
+  -e Jwt__Key="$JWT_KEY" \
+  -e Jwt__Issuer="SCM-4243" \
+  -e Jwt__Audience="SCM-4243-Clients" \
+  scm-4243-rental-service:1.0
+
+unset JWT_KEY
 ```
 
-The JWT key must be supplied at runtime and must not be included in the Docker images.
+Service A communicates with Service B using the Docker service/container hostname `http://rentalcreditsservice:5290`.
+
+The JWT key is supplied at runtime and is not included in either image. The Docker network keeps gRPC inter-service traffic on the private application network.
 
 ## 13. Kubernetes Deployment
 
