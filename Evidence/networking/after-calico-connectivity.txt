@@ -1,0 +1,4 @@
+--- 1) Pod IP
+--- 2) ClusterIP
+--- 3) Service name
+pod "nettest" deleted from scm-4243 namespace

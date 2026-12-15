@@ -1,0 +1,7 @@
+NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/rentalcreditsservice   ClusterIP   10.103.171.60   <none>        5290/TCP   33m   app=rentalcreditsservice
+service/rentalservice          ClusterIP   10.106.1.107    <none>        8080/TCP   33m   app=rentalservice
+
+NAME                                                        ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+endpointslice.discovery.k8s.io/rentalcreditsservice-kpmmj   IPv4          5290    10.244.0.6   33m
+endpointslice.discovery.k8s.io/rentalservice-pfk5l          IPv4          8080    10.244.0.7   33m
