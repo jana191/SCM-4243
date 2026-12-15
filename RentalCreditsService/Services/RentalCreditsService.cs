@@ -42,7 +42,10 @@ namespace RentalCreditsService.Services
         {
             lock (_lock)
             {
-                if (request.Quantity <= 0 || request.RentalDays < 1 || request.RentalDays > 4)
+                if (string.IsNullOrWhiteSpace(request.TransactionId) ||
+                    request.Quantity <= 0 ||
+                    request.RentalDays < 1 ||
+                    request.RentalDays > 4)
                 {
                     return Task.FromResult(new CreditsResponse
                     {
@@ -69,7 +72,7 @@ namespace RentalCreditsService.Services
                     });
                 }
 
-                int requiredCredits = request.Quantity * request.RentalDays;
+                long requiredCredits = (long)request.Quantity * request.RentalDays;
 
                 if (available < requiredCredits)
                 {
@@ -81,10 +84,11 @@ namespace RentalCreditsService.Services
                     });
                 }
 
-                _resources[request.ResourceId] -= requiredCredits;
+                int creditsToReserve = (int)requiredCredits;
+                _resources[request.ResourceId] -= creditsToReserve;
 
                 _reservations[request.TransactionId] =
-                    (request.ResourceId, requiredCredits);
+                    (request.ResourceId, creditsToReserve);
 
                 return Task.FromResult(new CreditsResponse
                 {
@@ -140,12 +144,12 @@ public override Task<CreditsResponse> AdjustCredits(
             });
         }
 
-        int newRequiredCredits = request.Quantity * request.RentalDays;
+        long calculatedCredits = (long)request.Quantity * request.RentalDays;
 
         // Check whether the new reservation can be fulfilled.
         if (request.ResourceId == oldReservation.ResourceId)
         {
-            int difference = newRequiredCredits - oldReservation.Amount;
+            long difference = calculatedCredits - oldReservation.Amount;
 
             if (difference > newAvailable)
             {
@@ -161,7 +165,7 @@ public override Task<CreditsResponse> AdjustCredits(
         }
         else
         {
-            if (newAvailable < newRequiredCredits)
+            if (newAvailable < calculatedCredits)
             {
                 return Task.FromResult(new CreditsResponse
                 {
@@ -172,6 +176,7 @@ public override Task<CreditsResponse> AdjustCredits(
             }
 
             // Restore the old resource and reserve the new resource.
+            int newRequiredCredits = (int)calculatedCredits;
             _resources[oldReservation.ResourceId] += oldReservation.Amount;
             _resources[request.ResourceId] -= newRequiredCredits;
         }
@@ -194,7 +199,16 @@ public override Task<CreditsResponse> AdjustCredits(
         {
             lock (_lock)
             {
-                if (_releasedTransactions.Contains(request.TransactionId))
+                if (string.IsNullOrWhiteSpace(request.TransactionId))
+                {
+                    return Task.FromResult(new CreditsResponse
+                    {
+                        Success = false,
+                        Message = "Invalid transaction ID."
+                    });
+                }
+
+                if (_releasedTransactions.Contains(request.TransactionId)
                 {
                     return Task.FromResult(new CreditsResponse
                     {
