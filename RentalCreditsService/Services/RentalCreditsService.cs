@@ -1,4 +1,3 @@
-
 using Grpc.Core;
 using RentalCreditsService;
 
@@ -15,11 +14,11 @@ namespace RentalCreditsService.Services
 
         private readonly Dictionary<string, (string ResourceId, int Amount)> _reservations = new();
         private readonly HashSet<string> _releasedTransactions = new();
-
         private readonly object _lock = new();
 
         public override Task<AvailabilityResponse> GetAvailability(
-            AvailabilityRequest request, ServerCallContext context)
+            AvailabilityRequest request,
+            ServerCallContext context)
         {
             lock (_lock)
             {
@@ -38,7 +37,8 @@ namespace RentalCreditsService.Services
         }
 
         public override Task<CreditsResponse> ReserveCredits(
-            ReserveCreditsRequest request, ServerCallContext context)
+            ReserveCreditsRequest request,
+            ServerCallContext context)
         {
             lock (_lock)
             {
@@ -50,7 +50,7 @@ namespace RentalCreditsService.Services
                     return Task.FromResult(new CreditsResponse
                     {
                         Success = false,
-                        Message = "Invalid quantity or rental days."
+                        Message = "Invalid transaction ID, quantity or rental days."
                     });
                 }
 
@@ -72,6 +72,7 @@ namespace RentalCreditsService.Services
                     });
                 }
 
+                // Use 64-bit arithmetic so large client values cannot overflow int.
                 long requiredCredits = (long)request.Quantity * request.RentalDays;
 
                 if (available < requiredCredits)
@@ -86,7 +87,6 @@ namespace RentalCreditsService.Services
 
                 int creditsToReserve = (int)requiredCredits;
                 _resources[request.ResourceId] -= creditsToReserve;
-
                 _reservations[request.TransactionId] =
                     (request.ResourceId, creditsToReserve);
 
@@ -99,103 +99,106 @@ namespace RentalCreditsService.Services
             }
         }
 
-
-public override Task<CreditsResponse> AdjustCredits(
-    AdjustCreditsRequest request, ServerCallContext context)
-{
-    lock (_lock)
-    {
-        if (string.IsNullOrWhiteSpace(request.TransactionId) ||
-            request.Quantity <= 0 ||
-            request.RentalDays < 1 ||
-            request.RentalDays > 4)
+        public override Task<CreditsResponse> AdjustCredits(
+            AdjustCreditsRequest request,
+            ServerCallContext context)
         {
-            return Task.FromResult(new CreditsResponse
+            lock (_lock)
             {
-                Success = false,
-                Message = "Invalid transaction, quantity or rental days."
-            });
-        }
+                if (string.IsNullOrWhiteSpace(request.TransactionId) ||
+                    request.Quantity <= 0 ||
+                    request.RentalDays < 1 ||
+                    request.RentalDays > 4)
+                {
+                    return Task.FromResult(new CreditsResponse
+                    {
+                        Success = false,
+                        Message = "Invalid transaction ID, quantity or rental days."
+                    });
+                }
 
-        if (_releasedTransactions.Contains(request.TransactionId))
-        {
-            return Task.FromResult(new CreditsResponse
-            {
-                Success = false,
-                Message = "Cannot adjust a released transaction."
-            });
-        }
+                if (_releasedTransactions.Contains(request.TransactionId))
+                {
+                    return Task.FromResult(new CreditsResponse
+                    {
+                        Success = false,
+                        Message = "Cannot adjust a released transaction."
+                    });
+                }
 
-        if (!_reservations.TryGetValue(request.TransactionId, out var oldReservation))
-        {
-            return Task.FromResult(new CreditsResponse
-            {
-                Success = false,
-                Message = "Reservation not found."
-            });
-        }
+                if (!_reservations.TryGetValue(request.TransactionId, out var oldReservation))
+                {
+                    return Task.FromResult(new CreditsResponse
+                    {
+                        Success = false,
+                        Message = "Reservation not found."
+                    });
+                }
 
-        if (!_resources.TryGetValue(request.ResourceId, out int newAvailable))
-        {
-            return Task.FromResult(new CreditsResponse
-            {
-                Success = false,
-                Message = "Resource not found."
-            });
-        }
+                if (!_resources.TryGetValue(request.ResourceId, out int newAvailable))
+                {
+                    return Task.FromResult(new CreditsResponse
+                    {
+                        Success = false,
+                        Message = "Resource not found."
+                    });
+                }
 
-        long calculatedCredits = (long)request.Quantity * request.RentalDays;
+                long calculatedCredits = (long)request.Quantity * request.RentalDays;
 
-        // Check whether the new reservation can be fulfilled.
-        if (request.ResourceId == oldReservation.ResourceId)
-        {
-            long difference = calculatedCredits - oldReservation.Amount;
+                if (request.ResourceId == oldReservation.ResourceId)
+                {
+                    long difference = calculatedCredits - oldReservation.Amount;
 
-            if (difference > newAvailable)
-            {
+                    if (difference > newAvailable)
+                    {
+                        return Task.FromResult(new CreditsResponse
+                        {
+                            Success = false,
+                            Message = "Insufficient credits.",
+                            RemainingCredits = newAvailable
+                        });
+                    }
+
+                    _resources[request.ResourceId] -= (int)difference;
+                }
+                else
+                {
+                    if (newAvailable < calculatedCredits)
+                    {
+                        return Task.FromResult(new CreditsResponse
+                        {
+                            Success = false,
+                            Message = "Insufficient credits.",
+                            RemainingCredits = newAvailable
+                        });
+                    }
+
+                    int newRequiredCredits = (int)calculatedCredits;
+
+                    // Restore the old resource and reserve the new resource atomically.
+                    _resources[oldReservation.ResourceId] += oldReservation.Amount;
+                    _resources[request.ResourceId] -= newRequiredCredits;
+                }
+
+                // This cast is safe because the requested amount has passed the
+                // available-credit check above.
+                int amountToStore = (int)calculatedCredits;
+                _reservations[request.TransactionId] =
+                    (request.ResourceId, amountToStore);
+
                 return Task.FromResult(new CreditsResponse
                 {
-                    Success = false,
-                    Message = "Insufficient credits.",
-                    RemainingCredits = newAvailable
+                    Success = true,
+                    Message = "Credits adjusted successfully.",
+                    RemainingCredits = _resources[request.ResourceId]
                 });
             }
-
-            _resources[request.ResourceId] -= (int)difference;
         }
-        else
-        {
-            if (newAvailable < calculatedCredits)
-            {
-                return Task.FromResult(new CreditsResponse
-                {
-                    Success = false,
-                    Message = "Insufficient credits.",
-                    RemainingCredits = newAvailable
-                });
-            }
-
-            // Restore the old resource and reserve the new resource.
-            int newRequiredCredits = (int)calculatedCredits;
-            _resources[oldReservation.ResourceId] += oldReservation.Amount;
-            _resources[request.ResourceId] -= newRequiredCredits;
-        }
-
-        // Update the reservation only after all checks succeed.
-        _reservations[request.TransactionId] =
-            (request.ResourceId, newRequiredCredits);
-
-        return Task.FromResult(new CreditsResponse
-        {
-            Success = true,
-            Message = "Credits adjusted successfully.",
-            RemainingCredits = _resources[request.ResourceId]
-        });
-    }
-}
 
         public override Task<CreditsResponse> ReleaseCredits(
-            ReleaseCreditsRequest request, ServerCallContext context)
+            ReleaseCreditsRequest request,
+            ServerCallContext context)
         {
             lock (_lock)
             {
@@ -208,7 +211,7 @@ public override Task<CreditsResponse> AdjustCredits(
                     });
                 }
 
-                if (_releasedTransactions.Contains(request.TransactionId)
+                if (_releasedTransactions.Contains(request.TransactionId))
                 {
                     return Task.FromResult(new CreditsResponse
                     {
