@@ -1,0 +1,288 @@
+openapi: 3.0.3
+info:
+  title: SCM-4243 Equipment Rental API
+  version: 1.0.0
+  description: >
+    REST API for creating, retrieving, updating and cancelling equipment
+    rental transactions. Rental availability and credit reservations are
+    managed by RentalCreditsService through gRPC.
+servers:
+  - url: http://localhost:5162
+    description: Local development (HTTP launch profile)
+tags:
+  - name: Rentals
+    description: Rental transaction operations
+security:
+  - bearerAuth: []
+paths:
+  /api/rentals:
+    post:
+      tags: [Rentals]
+      summary: Create a rental transaction
+      description: >
+        Creates a transaction after Service A successfully reserves the
+        required credits from RentalCreditsService. Credits are calculated
+        as quantity multiplied by rentalDays.
+      operationId: createRental
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RentalRequest'
+            example:
+              resourceId: 4243-R1
+              quantity: 1
+              rentalDays: 2
+      responses:
+        '201':
+          description: Rental transaction created and credits reserved.
+          headers:
+            Location:
+              description: URL of the created rental transaction.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RentalTransaction'
+              example:
+                id: 4f19e847806a4cb7b308e92c6f958c77
+                resourceId: 4243-R1
+                quantity: 1
+                rentalDays: 2
+                creditsReserved: 2
+                createdAtUtc: '2026-12-15T20:21:46.0653621Z'
+        '400':
+          description: Request validation failed or the gRPC service rejected invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Invalid quantity or rental days.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: Insufficient capacity or duplicate reservation conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Insufficient credits.
+        '502':
+          $ref: '#/components/responses/BadGateway'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    get:
+      tags: [Rentals]
+      summary: Operation list
+      description: No collection GET route is implemented; retrieve transactions by ID using GET /api/rentals/{id}.
+      operationId: noRentalCollectionRoute
+      deprecated: true
+      responses:
+        '404':
+          description: The collection route is not implemented.
+  /api/rentals/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Rental transaction ID returned by the create operation.
+        schema:
+          type: string
+    get:
+      tags: [Rentals]
+      summary: Retrieve a rental transaction
+      operationId: getRentalById
+      responses:
+        '200':
+          description: Rental transaction found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RentalTransaction'
+              example:
+                id: 4f19e847806a4cb7b308e92c6f958c77
+                resourceId: 4243-R1
+                quantity: 1
+                rentalDays: 2
+                creditsReserved: 2
+                createdAtUtc: '2026-12-15T20:21:46.0653621Z'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Rental transaction not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Rental transaction not found.
+    put:
+      tags: [Rentals]
+      summary: Update a rental transaction
+      description: Restricted to Admin role. The gRPC service adjusts the reservation before the transaction is updated.
+      operationId: updateRental
+      security:
+        - bearerAuth: []
+      x-required-role: Admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RentalRequest'
+            example:
+              resourceId: 4243-R1
+              quantity: 2
+              rentalDays: 2
+      responses:
+        '200':
+          description: Rental transaction updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RentalTransaction'
+              example:
+                id: 4f19e847806a4cb7b308e92c6f958c77
+                resourceId: 4243-R1
+                quantity: 2
+                rentalDays: 2
+                creditsReserved: 4
+                createdAtUtc: '2026-12-15T20:21:46.0653621Z'
+        '400':
+          description: Request validation failed or the gRPC service rejected invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Rental transaction or resource not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Insufficient credits or reservation state conflict.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    delete:
+      tags: [Rentals]
+      summary: Cancel a rental transaction
+      description: Restricted to Admin role. Reserved credits are released through gRPC.
+      operationId: cancelRental
+      x-required-role: Admin
+      responses:
+        '204':
+          description: Rental cancelled and credits released.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Rental transaction not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Reservation has already been released or another conflict occurred.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RentalRequest:
+      type: object
+      required: [resourceId, quantity, rentalDays]
+      properties:
+        resourceId:
+          type: string
+          minLength: 1
+          example: 4243-R1
+        quantity:
+          type: integer
+          format: int32
+          minimum: 1
+          example: 1
+        rentalDays:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 4
+          example: 2
+    RentalTransaction:
+      type: object
+      required: [id, resourceId, quantity, rentalDays, creditsReserved, createdAtUtc]
+      properties:
+        id:
+          type: string
+          example: 4f19e847806a4cb7b308e92c6f958c77
+        resourceId:
+          type: string
+          example: 4243-R1
+        quantity:
+          type: integer
+          format: int32
+          example: 1
+        rentalDays:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 4
+          example: 2
+        creditsReserved:
+          type: integer
+          format: int32
+          example: 2
+        createdAtUtc:
+          type: string
+          format: date-time
+          example: '2026-12-15T20:21:46.0653621Z'
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Insufficient credits.
+  responses:
+    Unauthorized:
+      description: Missing or invalid JWT access token.
+    Forbidden:
+      description: Authenticated user does not have the Admin role.
+    BadGateway:
+      description: Unexpected failure from the downstream gRPC service.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ServiceUnavailable:
+      description: RentalCreditsService is unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            message: Rental Credits Service is unavailable.
