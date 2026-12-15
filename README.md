@@ -306,7 +306,7 @@ The current unit tests cover:
 - Credit adjustment on the same resource and across resources.
 - Failed adjustment without balance changes, release, duplicate release, invalid inputs, and unknown resources.
 
-The REST, SOAP, gRPC-failure, WebSocket, JWT and role scenarios were executed against the deployed Kubernetes cluster; their commands and results are stored in the `Evidence/` directory (see section 15).
+The REST, SOAP, gRPC-failure, WebSocket, JWT and role demonstrations have evidence in the `Evidence/` directory (see section 15). Run the command above after the latest code changes to regenerate the full unit-test result.
 
 ## 12. Docker Deployment
 
@@ -480,6 +480,8 @@ GitHub Repository:
 https://github.com/jana191/SCM-4243
 
 Repository visibility: Public
+
+Submission note: The assignment brief requests a private repository. This repository is intentionally remaining public as requested, so the visibility setting does not match that submission instruction.
 
 ## 18. Cloud Shell Notes
 
