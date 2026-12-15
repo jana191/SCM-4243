@@ -1,0 +1,15 @@
+  Determining projects to restore...
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
+  All projects are up-to-date for restore.
+/home/j0na_ayman55/SCM-4243/RentalService.Tests/RentalService.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
+  RentalService -> /home/j0na_ayman55/SCM-4243/RentalService/bin/Release/net10.0/RentalService.dll
+  RentalService.Tests -> /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll
+Test run for /home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: /home/j0na_ayman55/SCM-4243/Evidence/testing/unit-tests.trx
+
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 124 ms - RentalService.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

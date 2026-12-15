@@ -1,0 +1,10 @@
+
+# Build outputs
+**/bin/
+**/obj/
+**/TestResults/
+
+# Secrets
+**/.local-tokens/
+*.jwt
+.env

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0b95aca3-4ce7-4aba-a1c9-1dacaf6f4530" name="@cs-200208820666-default 2026-12-14 22:34:01" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-14T22:34:01.5997748+00:00" queuing="2026-12-14T22:34:01.5997749+00:00" start="2026-12-14T22:33:59.3530413+00:00" finish="2026-12-14T22:34:01.6172839+00:00" />
+  <TestSettings name="default" id="efa7fe16-4706-499c-8699-4580d6f7477e">
+    <Deployment runDeploymentRoot="_cs-200208820666-default_2026-12-14_22_34_01" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d0ca3b32-4125-4774-acf6-074d91290312" testId="8b2a6774-5b49-d9b8-a218-ed397e9ed003" testName="RentalService.Tests.RentalTransactionStoreTests.Store_ShouldSupportTransactionLifecycle" computerName="cs-200208820666-default" duration="00:00:00.0202781" startTime="2026-12-14T22:34:01.3379926+00:00" endTime="2026-12-14T22:34:01.3382703+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0ca3b32-4125-4774-acf6-074d91290312" />
+    <UnitTestResult executionId="2dbd616d-e957-494a-b18b-d12e24aba3cf" testId="784eb994-08c2-aa70-c275-9220a7e38b20" testName="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 5, rentalDays: 4, expected: True)" computerName="cs-200208820666-default" duration="00:00:00.0001089" startTime="2026-12-14T22:34:01.3302798+00:00" endTime="2026-12-14T22:34:01.3305075+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2dbd616d-e957-494a-b18b-d12e24aba3cf" />
+    <UnitTestResult executionId="d862fbcd-0370-4040-9fe4-1fd0553c1b2b" testId="e81ce96d-142e-cfce-9c62-1c088bc7461d" testName="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 1, rentalDays: 5, expected: False)" computerName="cs-200208820666-default" duration="00:00:00.0308581" startTime="2026-12-14T22:34:01.2136100+00:00" endTime="2026-12-14T22:34:01.2718299+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d862fbcd-0370-4040-9fe4-1fd0553c1b2b" />
+    <UnitTestResult executionId="b2221cce-4127-4959-8f54-73ee87183a68" testId="0b869b33-cd9d-c727-12e5-0cfc9c648789" testName="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 0, rentalDays: 1, expected: False)" computerName="cs-200208820666-default" duration="00:00:00.0038124" startTime="2026-12-14T22:34:01.3264356+00:00" endTime="2026-12-14T22:34:01.3268208+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2221cce-4127-4959-8f54-73ee87183a68" />
+    <UnitTestResult executionId="8c2aeef2-e800-4089-914e-6d9b576aec4e" testId="30bf5cee-c063-832d-4db2-79fff686e7d8" testName="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 1, rentalDays: 0, expected: False)" computerName="cs-200208820666-default" duration="00:00:00.0000812" startTime="2026-12-14T22:34:01.3288079+00:00" endTime="2026-12-14T22:34:01.3290178+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c2aeef2-e800-4089-914e-6d9b576aec4e" />
+    <UnitTestResult executionId="aabb69c2-6939-47d8-8a4d-635ff019a2c0" testId="ab5adbc6-d9f3-b8f0-95ca-0f9d276f04ef" testName="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 1, rentalDays: 1, expected: True)" computerName="cs-200208820666-default" duration="00:00:00.0000694" startTime="2026-12-14T22:34:01.3309383+00:00" endTime="2026-12-14T22:34:01.3312339+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aabb69c2-6939-47d8-8a4d-635ff019a2c0" />
+    <UnitTestResult executionId="affe5c34-8766-4aae-95f2-fa24c936c065" testId="b1c877a0-67df-0d67-25e5-949052e95412" testName="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;&quot;, quantity: 1, rentalDays: 2, expected: False)" computerName="cs-200208820666-default" duration="00:00:00.0021972" startTime="2026-12-14T22:34:01.3296105+00:00" endTime="2026-12-14T22:34:01.3298513+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="affe5c34-8766-4aae-95f2-fa24c936c065" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 5, rentalDays: 4, expected: True)" storage="/home/j0na_ayman55/scm-4243/rentalservice.tests/bin/release/net10.0/rentalservice.tests.dll" id="784eb994-08c2-aa70-c275-9220a7e38b20">
+      <Execution id="2dbd616d-e957-494a-b18b-d12e24aba3cf" />
+      <TestMethod codeBase="/home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RentalService.Tests.RentalRequestTests" name="RentalRequest_ShouldValidateCorrectly" />
+    </UnitTest>
+    <UnitTest name="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 1, rentalDays: 1, expected: True)" storage="/home/j0na_ayman55/scm-4243/rentalservice.tests/bin/release/net10.0/rentalservice.tests.dll" id="ab5adbc6-d9f3-b8f0-95ca-0f9d276f04ef">
+      <Execution id="aabb69c2-6939-47d8-8a4d-635ff019a2c0" />
+      <TestMethod codeBase="/home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RentalService.Tests.RentalRequestTests" name="RentalRequest_ShouldValidateCorrectly" />
+    </UnitTest>
+    <UnitTest name="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 0, rentalDays: 1, expected: False)" storage="/home/j0na_ayman55/scm-4243/rentalservice.tests/bin/release/net10.0/rentalservice.tests.dll" id="0b869b33-cd9d-c727-12e5-0cfc9c648789">
+      <Execution id="b2221cce-4127-4959-8f54-73ee87183a68" />
+      <TestMethod codeBase="/home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RentalService.Tests.RentalRequestTests" name="RentalRequest_ShouldValidateCorrectly" />
+    </UnitTest>
+    <UnitTest name="RentalService.Tests.RentalTransactionStoreTests.Store_ShouldSupportTransactionLifecycle" storage="/home/j0na_ayman55/scm-4243/rentalservice.tests/bin/release/net10.0/rentalservice.tests.dll" id="8b2a6774-5b49-d9b8-a218-ed397e9ed003">
+      <Execution id="d0ca3b32-4125-4774-acf6-074d91290312" />
+      <TestMethod codeBase="/home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RentalService.Tests.RentalTransactionStoreTests" name="Store_ShouldSupportTransactionLifecycle" />
+    </UnitTest>
+    <UnitTest name="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;&quot;, quantity: 1, rentalDays: 2, expected: False)" storage="/home/j0na_ayman55/scm-4243/rentalservice.tests/bin/release/net10.0/rentalservice.tests.dll" id="b1c877a0-67df-0d67-25e5-949052e95412">
+      <Execution id="affe5c34-8766-4aae-95f2-fa24c936c065" />
+      <TestMethod codeBase="/home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RentalService.Tests.RentalRequestTests" name="RentalRequest_ShouldValidateCorrectly" />
+    </UnitTest>
+    <UnitTest name="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 1, rentalDays: 5, expected: False)" storage="/home/j0na_ayman55/scm-4243/rentalservice.tests/bin/release/net10.0/rentalservice.tests.dll" id="e81ce96d-142e-cfce-9c62-1c088bc7461d">
+      <Execution id="d862fbcd-0370-4040-9fe4-1fd0553c1b2b" />
+      <TestMethod codeBase="/home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RentalService.Tests.RentalRequestTests" name="RentalRequest_ShouldValidateCorrectly" />
+    </UnitTest>
+    <UnitTest name="RentalService.Tests.RentalRequestTests.RentalRequest_ShouldValidateCorrectly(resourceId: &quot;4243-R1&quot;, quantity: 1, rentalDays: 0, expected: False)" storage="/home/j0na_ayman55/scm-4243/rentalservice.tests/bin/release/net10.0/rentalservice.tests.dll" id="30bf5cee-c063-832d-4db2-79fff686e7d8">
+      <Execution id="8c2aeef2-e800-4089-914e-6d9b576aec4e" />
+      <TestMethod codeBase="/home/j0na_ayman55/SCM-4243/RentalService.Tests/bin/Release/net10.0/RentalService.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RentalService.Tests.RentalRequestTests" name="RentalRequest_ShouldValidateCorrectly" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8b2a6774-5b49-d9b8-a218-ed397e9ed003" executionId="d0ca3b32-4125-4774-acf6-074d91290312" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="784eb994-08c2-aa70-c275-9220a7e38b20" executionId="2dbd616d-e957-494a-b18b-d12e24aba3cf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e81ce96d-142e-cfce-9c62-1c088bc7461d" executionId="d862fbcd-0370-4040-9fe4-1fd0553c1b2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b869b33-cd9d-c727-12e5-0cfc9c648789" executionId="b2221cce-4127-4959-8f54-73ee87183a68" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="30bf5cee-c063-832d-4db2-79fff686e7d8" executionId="8c2aeef2-e800-4089-914e-6d9b576aec4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab5adbc6-d9f3-b8f0-95ca-0f9d276f04ef" executionId="aabb69c2-6939-47d8-8a4d-635ff019a2c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b1c877a0-67df-0d67-25e5-949052e95412" executionId="affe5c34-8766-4aae-95f2-fa24c936c065" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.21]   Discovering: RentalService.Tests
+[xUnit.net 00:00:00.44]   Discovered:  RentalService.Tests
+[xUnit.net 00:00:00.54]   Starting:    RentalService.Tests
+[xUnit.net 00:00:00.79]   Finished:    RentalService.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
