@@ -83,6 +83,7 @@ echo "[5/7] Preparing Kubernetes..."
 if ! minikube status >/dev/null 2>&1; then
     minikube start \
         --driver=docker \
+        --cni=calico \
         --cpus=2 \
         --memory=3072 \
         --disk-size=20g

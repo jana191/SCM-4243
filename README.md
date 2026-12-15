@@ -365,3 +365,9 @@ GitHub Repository:
 https://github.com/jana191/SCM-4243
 
 Repository visibility: Private
+
+## Cloud Shell notes
+
+- The deployment script starts Minikube with the Calico CNI (`--cni=calico`). With the default CNI on Cloud Shell, Pod-to-Pod traffic worked but Service ClusterIP and DNS traffic timed out, so gRPC calls through the Kubernetes Service failed.
+- PowerShell is not available in Cloud Shell. For the Cloud Shell test runs, the demonstration JWT tokens were generated with an equivalent Python script (same claims, HS256, same signing key).
+- Tokens and signing keys are never committed.
