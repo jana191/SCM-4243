@@ -1,6 +1,8 @@
+extern alias CreditsServer;
+
 using Grpc.Core;
-using RentalCreditsService;
-using RentalCreditsService.Services;
+using CreditsServer::RentalCreditsService;
+using CreditsServer::RentalCreditsService.Services;
 
 namespace RentalService.Tests;
 
