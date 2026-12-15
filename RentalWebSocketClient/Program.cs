@@ -3,7 +3,8 @@ using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
 
-var resourceId = args.Length > 0 ? args[0] : "4243-R1";
+var mode = args.Length > 0 ? args[0].Trim().ToLowerInvariant() : "valid";
+var resourceId = args.Length > 1 ? args[1] : "4243-R1";
 
 using var socket = new ClientWebSocket();
 
@@ -11,7 +12,6 @@ try
 {
     // Connect to the WebSocket endpoint.
     
-var mode = args.FirstOrDefault()?.ToLowerInvariant() ?? "valid";
 
 var tokenPath = Path.GetFullPath(
     Path.Combine(
