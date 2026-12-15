@@ -188,6 +188,14 @@ ws://localhost:5162/ws
 
 The client subscribes to a resource using JSON.
 
+Run the included client with the mode first and an optional resource ID second:
+
+```bash
+dotnet run --project RentalWebSocketClient -- valid 4243-R1
+```
+
+Use `invalid` or `missing` as the first argument to demonstrate rejected or absent tokens. The optional second argument selects the resource ID.
+
 The server acknowledges subscriptions and broadcasts notifications after successful rental operations.
 
 Supported event types:
@@ -256,13 +264,11 @@ dotnet test RentalService.Tests/RentalService.Tests.csproj -c Release
 ```
 
 The current unit tests cover:
-- Rental request validation.
-- Quantity and rental-day boundaries.
-- Rental transaction creation.
-- Duplicate transaction rejection.
-- Transaction retrieval.
-- Transaction updates.
-- Transaction deletion.
+- Rental request validation and the 1-to-4 rental-day boundary.
+- Rental transaction creation, duplicate rejection, retrieval, update, and deletion.
+- gRPC credit reservation, duplicate transactions, insufficient capacity, and overflow-sized requests.
+- Credit adjustment on the same resource and across resources.
+- Failed adjustment without balance changes, release, duplicate release, invalid inputs, and unknown resources.
 
 The REST, SOAP, gRPC-failure, WebSocket, JWT and role scenarios were executed against the deployed Kubernetes cluster; their commands and results are stored in the `Evidence/` directory (see section 15).
 
@@ -400,7 +406,7 @@ All evidence was captured on Minikube (Google Cloud Shell) after the final deplo
 | WebSocket invalid token (HTTP 401) | `Evidence/testing/websocket-invalid-token.txt` |
 | JWT rejection (401) and role restriction (403) | `Evidence/Security/jwt-and-roles-kubernetes.txt` |
 | Individual demonstration (change, failing test, restore, passing test) | `Evidence/testing/individual-demo-change-and-fail.txt`, `individual-demo-restore-and-pass.txt` |
-| Kubernetes networking diagnosis and fix | `Evidence/networking/` |
+| Kubernetes networking diagnostics | `Evidence/networking/` (the post-Calico connectivity capture is incomplete; do not treat this folder alone as proof of end-to-end connectivity) |
 | CI/CD execution logs | `Evidence/pipeline/` |
 
 ## 16. Security Notes
@@ -418,11 +424,11 @@ GitHub Repository:
 
 https://github.com/jana191/SCM-4243
 
-Repository visibility: Private
+Repository visibility: Public
 
 ## 18. Cloud Shell Notes
 
-- The deployment script starts Minikube with the Calico CNI (`--cni=calico`). With the default CNI on Cloud Shell, Pod-to-Pod traffic worked but Service ClusterIP and DNS traffic timed out, so gRPC calls through the Kubernetes Service failed.
+- The deployment script starts Minikube with the Calico CNI (`--cni=calico`) when no cluster is running, checks for the Calico node DaemonSet, and waits for that DaemonSet rollout. A running Calico DaemonSet is a prerequisite check, not by itself proof that all Pod, DNS, and ClusterIP paths work. Use the API and SOAP integration evidence in section 15 for the demonstrated service calls.
 - PowerShell is not available in Cloud Shell. For the Cloud Shell test runs, the demonstration JWT tokens were generated with an equivalent Python script (`scripts/generate_jwt_tokens.py`: same claims, HS256, same signing key).
 - Tokens and signing keys are never committed.
 - RentalService keeps rental transactions in an in-memory store, so they are lost when its Pod restarts.
