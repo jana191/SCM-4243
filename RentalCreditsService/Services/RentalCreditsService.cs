@@ -157,7 +157,7 @@ public override Task<CreditsResponse> AdjustCredits(
                 });
             }
 
-            _resources[request.ResourceId] -= difference;
+            _resources[request.ResourceId] -= (int)difference;
         }
         else
         {
