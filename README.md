@@ -133,7 +133,7 @@ SCM-4243/
 │   ├── networking/
 │   ├── pipeline/
 │   └── testing/
-├── docs/                         # Separate top-level documentation folder
+├── docs/                         
 │   ├── openapi.yaml
 │   └── soap/
 │       ├── AvailabilitySoap.wsdl
