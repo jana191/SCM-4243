@@ -1,0 +1,20 @@
+{
+  "assignmentNumber": 4243,
+  "project": "Equipment Rental / Rental Credits",
+  "resources": [
+    { "resourceId": "4243-R1", "initialCapacity": 4263 },
+    { "resourceId": "4243-R2", "initialCapacity": 4268 },
+    { "resourceId": "4243-R3", "initialCapacity": 4273 }
+  ],
+  "businessRule": {
+    "creditCalculation": "quantity * rentalDays",
+    "minimumQuantity": 1,
+    "minimumRentalDays": 1,
+    "maximumRentalDays": 4
+  },
+  "kubernetesNamespace": "scm-4243",
+  "dockerImages": {
+    "rentalCreditsService": "scm-4243-rental-credits-service:1.0",
+    "rentalService": "scm-4243-rental-service:1.0"
+  }
+}
