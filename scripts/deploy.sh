@@ -91,6 +91,23 @@ fi
 
 kubectl config use-context minikube
 
+# This Cloud Shell environment previously showed broken DNS and ClusterIP routing
+# with Minikube's default CNI. Fail early instead of deploying into a known-bad
+# network configuration.
+CALICO_NAMESPACE="$(kubectl get daemonset calico-node --all-namespaces \
+    -o jsonpath='{.items[0].metadata.namespace}' 2>/dev/null || true)"
+
+if [[ -z "$CALICO_NAMESPACE" ]]; then
+    echo "ERROR: The active Minikube cluster is not running Calico CNI."
+    echo "Recreate the cluster with:"
+    echo "  minikube delete"
+    echo "  minikube start --driver=docker --cni=calico --cpus=2 --memory=3072 --disk-size=20g"
+    exit 1
+fi
+
+echo "Calico node DaemonSet found in namespace: $CALICO_NAMESPACE"
+kubectl rollout status daemonset/calico-node -n "$CALICO_NAMESPACE" --timeout=180s
+
 minikube image load "$CREDITS_IMAGE"
 minikube image load "$RENTAL_IMAGE"
 
