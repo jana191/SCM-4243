@@ -127,7 +127,13 @@ SCM-4243/
 │   └── Generate-JwtTokens.ps1
 │
 ├── Evidence/
-├── docs/
+│   ├── API/
+│   ├── Security/
+│   ├── deployment/
+│   ├── networking/
+│   ├── pipeline/
+│   └── testing/
+├── docs/                         # Separate top-level documentation folder
 │   ├── openapi.yaml
 │   └── soap/
 │       ├── AvailabilitySoap.wsdl
@@ -137,6 +143,8 @@ SCM-4243/
 ├── .gitignore
 └── SCM-4243.slnx
 ```
+
+The `Evidence/` folder contains test results, screenshots, and deployment/pipeline records. The `docs/` folder is a separate top-level folder (a sibling of `Evidence/`), not a subfolder inside it. It contains the OpenAPI specification and SOAP WSDL files.
 
 ## 6. Local Development Setup
 
